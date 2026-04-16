@@ -5,7 +5,7 @@
     if($_POST["name"] === ""){
       echo "名前が入力されていません";
       }elseif(!preg_match('/^[ぁ-んァ-ン一-龯a-zA-Z\s]+$/u', $_POST["name"])){
-        echo "無効な文字が含まれています！";
+        echo "名前はひらがな、カタカナ、漢字、英字のみ使用できます。";
         }else{
           $_SESSION["name"] = $_POST["name"];
     }
@@ -15,13 +15,13 @@
     elseif(0 <= $_POST["age"]&& $_POST["age"] <= 150){
       $_SESSION["age"] = $_POST["age"];
     }else{
-      echo "あなたは人間ですか？";
+      echo "年齢は0から150の間で入力してください。";
     }
 
     if($_POST["phone"] === ""){
       echo "電話番号が入力されていません";
     }elseif(!preg_match('/^[0-9-]+$/u', $_POST["phone"])){
-      echo "無効な電話番号です";
+      echo "電話番号は半角数字とハイフンのみ使用できます。";
     }else{
       $_SESSION["phone"] = $_POST["phone"];
     }
@@ -29,15 +29,15 @@
     if($_POST["email"] === ""){
       echo "メールが入力されていません";
     }elseif(!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)){
-      echo "メールアドレスの形式が正しくありません";
+      echo "メールアドレスの形式が正しくありません。";
     }else{
       $_SESSION["email"] = $_POST["email"];
     }
 
     if($_POST["address"]===""){
       echo "住所が入力されていません";
-    }elseif(!preg_match('/^[0-9-ぁ-んァ-ン一-龯a-zA-Z\s]+$/u', $_POST["address"])){
-      echo "無効な住所です";
+    }elseif(!preg_match('/^[ぁ-んァ-ン一-龯a-zA-Z\s]+$/u', $_POST["address"])){
+      echo "住所はひらがな、カタカナ、漢字、英字のみ使用できます。";
     }else{
       $_SESSION["address"] = $_POST["address"];
     }
@@ -47,7 +47,7 @@
   }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
